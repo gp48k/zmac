@@ -5663,7 +5663,9 @@ struct item *item_lookup(char *name, struct item *table, int table_size)
 		if (ch >= 'A' && ch <= 'Z') ch += 'a' - 'A';
 		hash = hash * 67 + ch - 113;
 	}
-	hash %= table_size;
+	/* Mask to 32 bits before remaindering, so that the result is
+	   the same regardless of how long a long is.  */
+	hash = (hash & 0xffffffff) % table_size;
 	ip = &table[hash];
 
 	for (;;) {
