@@ -1,6 +1,3 @@
-# On Mac OSX gcc is required as clang complains bitterly about the old style
-# C delarations used.
-
 # FIXME: parallel build doesn't work due to doc.inl
 
 CC=gcc
@@ -12,9 +9,15 @@ HOSTCC ?= $(CC)
 YACC=bison -y
 # Is there a YACCFLAGS?
 
-.PHONY: all clean
+INSTALL_PREFIX = /usr/local
+
+.PHONY: all clean install
 
 all: zmac zmac.1.gz
+
+install: zmac zmac.1
+	install -m 755 zmac $(INSTALL_PREFIX)/bin/zmac
+	install -m 644 zmac.1 $(INSTALL_PREFIX)/man/man1/zmac.1
 
 zmac: doc.inl $(DEP)
 	$(CC) -Wall $(CFLAGS) -o zmac $(DEP)
